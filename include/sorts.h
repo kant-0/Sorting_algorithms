@@ -17,4 +17,6 @@ void mergeSort(int tab[], int left, int right);
 void heapify(int tab[], int n, int i);
 void heapSort(int tab[], int n);
 
+void bogoSort(int tab[], int n);
+
 #endif

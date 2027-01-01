@@ -59,6 +59,7 @@ int main() {
       break;
 
     case 7:
+      bogoSort(tab, N);
       break;
 
     default:
