@@ -2,7 +2,7 @@
 #include "sorts.h"
 #include "common.h"
 
-int medianOfThree(int tab[], int low, int high) { // Stratégie permettant d'avoir la médiane de la liste, très utilisé en pratique
+int medianOfThree(int tab[], int low, int high) { // Strategy used to find the median of the array, widely used in practice
     int mid = (low + high)/2;
 
     int a = tab[low];
@@ -19,26 +19,26 @@ int medianOfThree(int tab[], int low, int high) { // Stratégie permettant d'avo
 
 int partition(int tab[], int low, int high) {
     int pivot_index = medianOfThree(tab, low, high);
-    swap(&tab[pivot_index], &tab[high]); // On échange (temporairement) le pivot avec le dernier élément
+    swap(&tab[pivot_index], &tab[high]); // Temporarily swap the pivot with the last element
 
-    int pivot = tab[high]; // On définis la valeur du pivot par le dernier élément
+    int pivot = tab[high]; // Set the pivot value to the last element
     int i = low;
 
     for (int j = low; j < high; j++) {
-        if (tab[j] < pivot) { // Les éléments plus petits que le pivot sont échangé avec des éléments à gauche
+        if (tab[j] < pivot) { // Elements smaller than the pivot are swapped with elements on the left
             swap(&tab[i], &tab[j]);
             i++;
         }
     }
 
-    swap(&tab[i], &tab[high]); // On rééchange le pivot
+    swap(&tab[i], &tab[high]); // Move the pivot back to its correct position
     return i;
 }
 
 void quickSort(int tab[], int low, int high) {
-    if (low < high) { // Liste à deux éléments min
-        int cut = partition(tab, low, high); // indice de la coupe
-        quickSort(tab, low, cut - 1); // Appel récursif sur le tableau de gauche (plus petis que le pivot)
-        quickSort(tab, cut + 1, high); // Appel récursif sur le tableau de droite (plus grand que le pivot)
+    if (low < high) { // At least two elements in the array
+        int cut = partition(tab, low, high); // Partition index
+        quickSort(tab, low, cut - 1); // Recursive call on the left subarray (elements smaller than the pivot)
+        quickSort(tab, cut + 1, high); // Recursive call on the right subarray (elements greater than the pivot)
     }
 }

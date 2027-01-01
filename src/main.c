@@ -18,7 +18,7 @@ int main() {
          "(7) Bogosort\n"
          "> ");
   
-  if (scanf("%d", &choice) != 1) {
+  if (scanf("%d", &choice) != 1) { // Check if the input is a number
     printf("Invalid input.\n");
     return 1;
   }
@@ -63,7 +63,7 @@ int main() {
       break;
 
     default:
-      printf("How did you get here ?");
+      printf("How did you get here ?"); // Is it even possible to get here ?
       break;
   }
 

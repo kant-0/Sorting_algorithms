@@ -4,17 +4,17 @@
 
 void bubbleSort(int tab[], int n) {
     for (int i = 0; i < n-1; i++) {
-        int swapped = 0; // Variable permettant de vérifier si un échange a été effectué
+        int swapped = 0; // variable used to check if an exchange is made
 
-        for (int j = 0; j < n - i - 1; j++) { // La boucle s'arrête aux éléments déjà rangés
-            if (tab[j] > tab[j + 1]) { // Si l'élément suivant n'est pas plus grand...
-                swap(&tab[j], &tab[j+1]); // On échange
+        for (int j = 0; j < n - i - 1; j++) { // The loop sotp at the already sorted elements
+            if (tab[j] > tab[j + 1]) { // If the next element is smaller
+                swap(&tab[j], &tab[j+1]); // We swap the elements
 
-                swapped = 1; // Au moins un échange a été effectué
+                swapped = 1; // At least one element has been changed
             }
         }
 
-        if (!swapped) { // Évite le cas où la liste est déjà trié
+        if (!swapped) { // Avoid the case where the array is already sorted
             break;
         }
     }

@@ -7,10 +7,10 @@ void insertionSort(int tab[], int n) {
         int key = tab[i];
         int j = i - 1;
 
-        while ((j >= 0) && (tab[j] > key)) { // Boucle permettant de décaller les élément
+        while ((j >= 0) && (tab[j] > key)) { // Loop that shifts the elements
             tab[j + 1] = tab[j];
             j--;
         }
-        tab[j+1] = key; // On insère la clé dans l'espace créée
+        tab[j+1] = key; // Insert the key into the newly created empty space
     }
 }

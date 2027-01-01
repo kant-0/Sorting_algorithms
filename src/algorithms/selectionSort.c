@@ -3,15 +3,15 @@
 #include "common.h"
 
 void selectionSort(int tab[], int n) {
-    for (int i = 0; i < n; i++) { // Premier "curseur"
-        int min = i; // On "suppose" que le premier curseur est le minimum
+    for (int i = 0; i < n; i++) { // First "pointer"
+        int min = i; // Assume that the first pointer points to the minimum element
 
-        for (int j = i; j < n; j++) { // On passe en revue les élément après le premier curseur
-            if (tab[min] > tab[j]) // Si le minimum supposé n'est pas le minimum réel..
-                min = j; // On suppose que le minimum réel est le nouveau minimum trouvé
+        for (int j = i; j < n; j++) { // Go through the elements after the first pointer
+            if (tab[min] > tab[j]) // If the assumed minimum is not the actual minimum...
+                min = j; // Update the minimum to the newly found one
         }
 
-        if (min != i) { // Évite l'échange inutile où tab[i] est le minimum
+        if (min != i) { // Avoids an unnecessary swap when tab[i] is already the minimum
             swap(&tab[min], &tab[i]);
         }
 

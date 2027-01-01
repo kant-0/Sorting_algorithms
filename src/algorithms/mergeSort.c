@@ -3,26 +3,26 @@
 #include "common.h"
 
 void merge(int tab[], int left, int mid, int right) {
-    int i = 0; // Indice de position de la liste gauche
-    int j = 0; // Indice de position de la liste droite
+    int i = 0; // Index of the left list
+    int j = 0; // Index of the right list
     int k = left;
 
-    int n1 = mid - left + 1; // Taille liste gauche
-    int n2 = right - mid; // Taille liste droite
+    int n1 = mid - left + 1; // Size of the left list
+    int n2 = right - mid; // Size of the right list
 
     int leftTab[n1];
     int rightTab[n2];
 
-    for (int i = 0; i < n1; i++) { // On copie les élément de gauche du tableau dans la liste de gauche
+    for (int i = 0; i < n1; i++) { // Copy the left elements of the array into the left list
         leftTab[i] = tab[left + i];
     }
 
-    for (int i = 0; i < n2; i++) {  // On copie les élément de droite du tableau dans la liste de droite
+    for (int i = 0; i < n2; i++) {  // Copy the right elements of the array into the right list
         rightTab[i] = tab[mid + i + 1];
     }
 
-    while ((i < n1) && (j < n2)) { // Évite de dépasser une des listes
-        if (leftTab[i] <= rightTab[j]) { // On ajoute les élements les plus petit des deux listes en premier
+    while ((i < n1) && (j < n2)) { // Prevents going beyond either list
+        if (leftTab[i] <= rightTab[j]) { // Add the smallest elements from both lists first
             tab[k] = leftTab[i];
             i++;
         } else {
@@ -32,7 +32,7 @@ void merge(int tab[], int left, int mid, int right) {
         k++;
     }
 
-    while (i < n1) { // On copie les éléments restant s'il y en a
+    while (i < n1) { // Copy the remaining elements, if any
         tab[k] = leftTab[i];
         i++;
         k++;
@@ -46,12 +46,12 @@ void merge(int tab[], int left, int mid, int right) {
 }
 
 void mergeSort(int tab[], int left, int right) {
-    if (left < right) { // Si la liste comporte au minimum deux éléments
-        int mid = left + (right - left) / 2; // Le milieu de la liste
+    if (left < right) { // If the list contains at least two elements
+        int mid = left + (right - left) / 2; // Middle position of the list
 
-        mergeSort(tab, left, mid); // Appel récursif sur la liste de gauche
-        mergeSort(tab, mid + 1, right); // Appel récursif sur la liste de droite
+        mergeSort(tab, left, mid); // Recursive call on the left list
+        mergeSort(tab, mid + 1, right); // Recursive call on the right list
 
-        merge(tab, left, mid, right); // On rassemble les deux listes
+        merge(tab, left, mid, right); // Merge the two lists
     }
 }
