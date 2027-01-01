@@ -1,6 +1,8 @@
 #ifndef SORTS_H
 #define SORTS_H 
 
+// The signatures of the sorting algorithms and associated functions
+
 void bubbleSort(int tab[], int n);
 
 void selectionSort(int tab[], int n);

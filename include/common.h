@@ -1,6 +1,8 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+// Signatures of functions used in general
+
 void swap(int* x, int* y);
 
 void toSort(int tab[], int n);
