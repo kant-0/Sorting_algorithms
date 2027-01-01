@@ -1,7 +1,5 @@
 #ifndef SORTS_H
-#define SORTS_H
-
-void swap(int* x, int* y);
+#define SORTS_H 
 
 void bubbleSort(int tab[], int n);
 

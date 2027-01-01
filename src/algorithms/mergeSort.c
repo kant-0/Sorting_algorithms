@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "sorts.h"
+#include "common.h"
 
 void merge(int tab[], int left, int mid, int right) {
     int i = 0; // Indice de position de la liste gauche

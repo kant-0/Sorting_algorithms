@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "sorts.h"
+#include "common.h"
 
 int medianOfThree(int tab[], int low, int high) { // Stratégie permettant d'avoir la médiane de la liste, très utilisé en pratique
     int mid = (low + high)/2;

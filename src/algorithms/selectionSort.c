@@ -1,5 +1,6 @@
  #include <stdio.h>
  #include "sorts.h"
+#include "common.h"
 
 void selectionSort(int tab[], int n) {
     for (int i = 0; i < n; i++) { // Premier "curseur"

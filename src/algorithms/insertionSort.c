@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "sorts.h"
+#include "common.h"
 
 void insertionSort(int tab[], int n) {
     for (int i = 1; i < n; i++) {

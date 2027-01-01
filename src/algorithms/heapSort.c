@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "sorts.h"
+#include "common.h"
 
 void heapify(int tab[], int n, int i) { // Met en place la règle "mon père est plus grand que moi"
     int largest = i;
